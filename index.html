@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akshat Thakur | Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0e1a;
+            --bg-darker: #050810;
+            --terminal-bg: #0d1117;
+            --terminal-border: #1c2128;
+            --cyan: #00d9ff;
+            --cyan-glow: rgba(0, 217, 255, 0.6);
+            --green: #00ff88;
+            --blue: #4d9fff;
+            --purple: #a855f7;
+            --text-primary: #e6edf3;
+            --text-secondary: #7d8590;
+            --text-cyan: #58a6ff;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            background: var(--bg-darker);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            zoom: 0.9;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ==================== INTRODUCTION PAGE ==================== */
+        .intro-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                linear-gradient(90deg, rgba(0, 217, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(rgba(0, 217, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridScroll 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes gridScroll {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        .intro-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.2;
+            animation: orbFloat 15s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .intro-orb1 {
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            top: -300px;
+            right: -200px;
+        }
+
+        .intro-orb2 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, var(--purple), var(--cyan));
+            bottom: -200px;
+            left: -150px;
+            animation-delay: -7s;
+        }
+
+        .intro-orb3 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, var(--green), var(--cyan));
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -3s;
+        }
+
+        @keyframes orbFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(50px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-30px, 30px) scale(0.9);
+            }
+        }
+
+        .intro-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 1200px;
+            padding: 0 40px;
+        }
+
+        .intro-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: rgba(0, 217, 255, 0.1);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            border-radius: 50px;
+            color: var(--cyan);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+            backdrop-filter: blur(10px);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .intro-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+            letter-spacing: -2px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .gradient-name {
+            background: linear-gradient(135deg, var(--cyan), var(--purple), var(--blue));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 8s ease infinite;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .intro-subtitle {
+            font-size: clamp(20px, 3vw, 32px);
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .intro-description {
+            font-size: clamp(16px, 2vw, 20px);
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto 50px;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .intro-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.8s backwards;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .intro-cta {
+            animation: fadeInUp 1s ease-out 1s backwards;
+        }
+
+        .learn-more-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 50px;
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 10px 40px rgba(0, 217, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .learn-more-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .learn-more-btn:hover::before {
+            left: 100%;
+        }
+
+        .learn-more-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 217, 255, 0.6);
+        }
+
+        /* ==================== TERMINAL PAGE ==================== */
+        #terminalPage {
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: radial-gradient(2px 2px at 20% 30%, white, transparent),
+                radial-gradient(2px 2px at 60% 70%, white, transparent),
+                radial-gradient(1px 1px at 50% 50%, white, transparent),
+                radial-gradient(1px 1px at 80% 10%, white, transparent);
+            background-size: 200% 200%;
+            animation: moveStars 60s linear infinite;
+        }
+
+        @keyframes moveStars {
+            0% {
+                background-position: 0% 0%;
+            }
+
+            100% {
+                background-position: 100% 100%;
+            }
+        }
+
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 14, 26, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 217, 255, 0.1);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--cyan);
+            box-shadow: 0 0 20px var(--cyan-glow);
+            background: linear-gradient(135deg, #00d9ff, #4d9fff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            animation: avatarPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes avatarPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px var(--cyan-glow);
+            }
+
+            50% {
+                box-shadow: 0 0 40px var(--cyan-glow);
+            }
+        }
+
+        .nav-info h1 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+        }
+
+        .nav-info p {
+            font-size: 11px;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 45% 55%;
+            padding-top: 90px;
+        }
+
+        /* ==================== TERMINAL SECTION ==================== */
+        .terminal-section {
+            padding: 40px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .terminal {
+            width: 100%;
+            max-width: 700px;
+            background: var(--terminal-bg);
+            border-radius: 10px;
+            border: 1px solid var(--terminal-border);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 217, 255, 0.1);
+            overflow: hidden;
+            animation: terminalSlideIn 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes terminalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-100px) scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .terminal-header {
+            background: #161b22;
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-bottom: 1px solid var(--terminal-border);
+        }
+
+        .terminal-button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .terminal-button:hover {
+            transform: scale(1.2);
+        }
+
+        .terminal-button.red {
+            background: #ff5f56;
+            box-shadow: 0 0 10px rgba(255, 95, 86, 0.5);
+        }
+
+        .terminal-button.yellow {
+            background: #ffbd2e;
+            box-shadow: 0 0 10px rgba(255, 189, 46, 0.5);
+        }
+
+        .terminal-button.green {
+            background: #27c93f;
+            box-shadow: 0 0 10px rgba(39, 201, 63, 0.5);
+        }
+
+        .terminal-title {
+            flex: 1;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .terminal-body {
+            padding: 25px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            line-height: 1.8;
+            height: 500px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .terminal-body::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .terminal-body::-webkit-scrollbar-track {
+            background: rgba(13, 17, 23, 0.5);
+        }
+
+        .terminal-body::-webkit-scrollbar-thumb {
+            background: var(--cyan);
+            border-radius: 4px;
+        }
+
+        .terminal-line {
+            margin-bottom: 2px;
+        }
+
+        .prompt {
+            color: var(--green);
+            font-weight: 600;
+        }
+
+        .command {
+            color: var(--cyan);
+        }
+
+        .output {
+            color: var(--text-secondary);
+        }
+
+        .highlight {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .error {
+            color: #ff5f56;
+        }
+
+        .success {
+            color: var(--green);
+        }
+
+        .input-line {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        #terminalInput {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            flex: 1;
+            margin-left: 5px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background: var(--cyan);
+            margin-left: 5px;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            50% {
+                opacity: 1;
+            }
+
+            51%,
+            100% {
+                opacity: 0;
+            }
+        }
+
+        /* ==================== NETWORK SECTION ==================== */
+        .network-section {
+            padding: 40px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .network-title {
+            font-size: 56px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 80px;
+            letter-spacing: 6px;
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleGlow 2s ease-in-out infinite;
+            text-transform: uppercase;
+        }
+
+        @keyframes titleGlow {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 10px var(--cyan-glow));
+            }
+
+            50% {
+                filter: drop-shadow(0 0 20px var(--cyan-glow));
+            }
+        }
+
+        .neural-network {
+            position: relative;
+            width: 700px;
+            height: 700px;
+        }
+
+        .network-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ==================== NETWORK NODES (DRAGGABLE) ==================== */
+        .network-node {
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: rgba(13, 17, 23, 0.95);
+            border: 3px solid var(--cyan);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: move;
+            transition: all 0.3s;
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.5), inset 0 0 20px rgba(0, 217, 255, 0.1);
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            user-select: none;
+        }
+
+        .network-node.selected {
+            border-color: #ffcc00;
+            box-shadow: 0 0 40px rgba(255, 204, 0, 0.8), inset 0 0 30px rgba(255, 204, 0, 0.3);
+        }
+
+        .network-node.selected svg {
+            stroke: #ffcc00;
+            filter: drop-shadow(0 0 15px rgba(255, 204, 0, 0.8));
+        }
+
+        .network-node.selected span {
+            color: #ffcc00;
+        }
+
+        .network-node.dragging {
+            cursor: grabbing;
+            z-index: 100;
+            transform: scale(1.1);
+        }
+
+        .network-node::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.2), transparent);
+            opacity: 0;
+            transition: all 0.5s;
+        }
+
+        .network-node:hover::before {
+            width: 140%;
+            height: 140%;
+            opacity: 1;
+        }
+
+        .network-node:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 50px rgba(0, 217, 255, 0.8), inset 0 0 30px rgba(0, 217, 255, 0.3);
+            border-width: 4px;
+        }
+
+        .network-node svg {
+            width: 42px;
+            height: 42px;
+            margin-bottom: 8px;
+            stroke: var(--cyan);
+            filter: drop-shadow(0 0 8px var(--cyan-glow));
+            transition: all 0.3s;
+            pointer-events: none;
+        }
+
+        .network-node:hover svg {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 15px var(--cyan-glow));
+        }
+
+        .network-node span {
+            font-size: 10px;
+            color: var(--cyan);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        /* Central Node - Larger */
+        .node-center {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px;
+            height: 140px;
+            animation: centerPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes centerPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 40px rgba(0, 217, 255, 0.7), inset 0 0 30px rgba(0, 217, 255, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 70px rgba(0, 217, 255, 1), inset 0 0 40px rgba(0, 217, 255, 0.4);
+            }
+        }
+
+        .node-center svg {
+            width: 52px;
+            height: 52px;
+        }
+
+        .node-center span {
+            font-size: 11px;
+        }
+
+        /* Initial Node Positions - Circular Layout (8 Nodes) */
+        /* Center is 50%, 50% */
+        /* Radius approx 35% */
+
+        /* 1. Top */
+        .node-projects {
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* 2. Top Right */
+        .node-skills {
+            top: 25%;
+            right: 25%;
+        }
+
+        /* 3. Right */
+        .node-achievements {
+            top: 50%;
+            right: 15%;
+            transform: translateY(-50%);
+        }
+
+        /* 4. Bottom Right */
+        .node-philosophy {
+            bottom: 25%;
+            right: 25%;
+        }
+
+        /* 5. Bottom */
+        .node-writings {
+            bottom: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* 6. Bottom Left */
+        .node-resume {
+            bottom: 25%;
+            left: 25%;
+        }
+
+        /* 7. Left */
+        .node-contact {
+            top: 50%;
+            left: 15%;
+            transform: translateY(-50%);
+        }
+
+        /* 8. Top Left */
+        .node-experience {
+            top: 25%;
+            left: 25%;
+        }
+
+        /* Exit Button */
+        .exit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 40px;
+            background: rgba(255, 95, 86, 0.1);
+            border: 1px solid #ff5f56;
+            color: #ff5f56;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .exit-btn:hover {
+            background: #ff5f56;
+            color: white;
+            box-shadow: 0 0 20px rgba(255, 95, 86, 0.4);
+        }
+
+        /* Content Panels */
+        .content-panel {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 55%;
+            height: 100vh;
+            background: rgba(10, 14, 26, 0.98);
+            backdrop-filter: blur(30px);
+            border-left: 2px solid var(--cyan);
+            padding: 120px 60px 60px;
+            z-index: 999;
+            transition: right 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            overflow-y: auto;
+            box-shadow: -30px 0 80px rgba(0, 0, 0, 0.7);
+        }
+
+        .content-panel.active {
+            right: 0;
+        }
+
+        .close-panel {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 45px;
+            height: 45px;
+            border: 2px solid var(--cyan);
+            border-radius: 50%;
+            background: transparent;
+            color: var(--cyan);
+            font-size: 28px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s;
+            font-weight: 300;
+        }
+
+        .close-panel:hover {
+            transform: rotate(90deg) scale(1.1);
+            background: var(--cyan);
+            color: var(--bg-dark);
+            box-shadow: 0 0 30px var(--cyan-glow);
+        }
+
+        .panel-actions {
+            position: absolute;
+            top: 30px;
+            right: 90px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .panel-action-btn {
+            width: 45px;
+            height: 45px;
+            border: 2px solid var(--cyan);
+            border-radius: 50%;
+            background: transparent;
+            color: var(--cyan);
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s;
+        }
+
+        .panel-action-btn:hover {
+            background: var(--cyan);
+            color: var(--bg-dark);
+            box-shadow: 0 0 30px var(--cyan-glow);
+            transform: scale(1.1);
+        }
+
+        .panel-title {
+            font-size: 52px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Orbitron', monospace;
+            letter-spacing: 2px;
+        }
+
+        .panel-content h3 {
+            font-size: 26px;
+            color: var(--cyan);
+            margin: 35px 0 20px;
+            font-weight: 600;
+        }
+
+        .panel-content p {
+            color: var(--text-secondary);
+            line-height: 1.9;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .project-card {
+            background: rgba(22, 27, 34, 0.9);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 22px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card:hover {
+            border-color: var(--cyan);
+            transform: translateX(10px);
+            box-shadow: 0 15px 40px rgba(0, 217, 255, 0.3);
+        }
+
+        .project-card h4 {
+            font-size: 22px;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 18px 0;
+        }
+
+        .tech-tag {
+            padding: 6px 14px;
+            background: rgba(0, 217, 255, 0.12);
+            border: 1px solid rgba(0, 217, 255, 0.35);
+            border-radius: 20px;
+            font-size: 11px;
+            color: var(--cyan);
+            transition: all 0.3s;
+        }
+
+        .content-panel::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .content-panel::-webkit-scrollbar-track {
+            background: rgba(13, 17, 23, 0.5);
+        }
+
+        .content-panel::-webkit-scrollbar-thumb {
+            background: var(--cyan);
+            border-radius: 4px;
+        }
+
+        /* Loading Screen */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-darker);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeOut 1s ease-out 2s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .loading-text {
+            font-size: 28px;
+            color: var(--cyan);
+            font-weight: 600;
+            animation: loadingPulse 1.8s infinite;
+            letter-spacing: 2px;
+        }
+
+        .loading-bar {
+            width: 300px;
+            height: 4px;
+            background: rgba(0, 217, 255, 0.2);
+            border-radius: 2px;
+            margin-top: 30px;
+            overflow: hidden;
+        }
+
+        .loading-progress {
+            height: 100%;
+            background: var(--cyan);
+            width: 0;
+            animation: loadingProgress 1.8s ease-out forwards;
+            box-shadow: 0 0 20px var(--cyan-glow);
+        }
+
+        @keyframes loadingProgress {
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes loadingPulse {
+
+            0%,
+            100% {
+                opacity: 0.4;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+
+            .network-section {
+                min-height: 100vh;
+            }
+
+            .content-panel {
+                width: 75%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px 30px;
+            }
+
+            .terminal-section,
+            .network-section {
+                padding: 30px 20px;
+            }
+
+            .content-panel {
+                width: 100%;
+                padding: 100px 30px 30px;
+            }
+
+            .network-node {
+                width: 90px;
+                height: 90px;
+            }
+
+            .node-center {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loading">
+        <div class="loading-text">INITIALIZING SYSTEM...</div>
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+    </div>
+
+    <!-- ==================== INTRODUCTION PAGE ==================== -->
+    <section class="intro-page" id="introPage">
+        <div class="intro-bg"></div>
+        <div class="intro-orb intro-orb1"></div>
+        <div class="intro-orb intro-orb2"></div>
+        <div class="intro-orb intro-orb3"></div>
+
+        <div class="intro-content">
+            <div class="intro-badge">
+                <span class="status-dot"></span>
+                Available for Opportunities
+            </div>
+
+            <h1 class="intro-title">
+                Hello, I'm <span class="gradient-name">Akshat Thakur</span>
+            </h1>
+
+            <p class="intro-subtitle">
+                Full-Stack Developer • Data Scientist • AI Enthusiast
+            </p>
+
+            <p class="intro-description">
+                I'm a fourth-year Computer Science student at VIT Chennai, passionate about building
+                intelligent systems and scalable web applications. With expertise in the MERN stack,
+                machine learning, and AI, I create solutions that bridge the gap between complex technology
+                and seamless user experiences.
+            </p>
+
+            <!-- Stats section removed -->
+
+            <div class="intro-cta">
+                <button class="learn-more-btn" id="exploreBtn">
+                    Explore My Work
+                    <span>→</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TERMINAL PAGE ==================== -->
+    <section id="terminalPage" class="hidden">
+        <div class="starfield"></div>
+        <canvas id="particleCanvas"></canvas>
+
+        <!-- Navigation -->
+        <nav id="mainNav">
+            <div class="nav-brand">
+                <div class="avatar">AT</div>
+                <div class="nav-info">
+                    <h1>AKSHAT_THAKUR</h1>
+                    <p>Full-Stack Developer | AI Engineer</p>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Container -->
+        <div class="main-container">
+            <!-- Terminal Section -->
+            <div class="terminal-section">
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-button red"></div>
+                        <div class="terminal-button yellow"></div>
+                        <div class="terminal-button green"></div>
+                        <div class="terminal-title">akshat@portfolio:~$</div>
+                    </div>
+                    <div class="terminal-body" id="terminalOutput">
+                        <div class="terminal-line">
+                            <span class="prompt">&gt;</span> <span class="command">system.initialize()</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="success">✓ Neural network loaded successfully</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="success">✓ Portfolio modules initialized</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="output">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="highlight">Welcome to Akshat's Interactive Portfolio</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="output">Type '<span class="command">help</span>' to see available
+                                commands</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="output">Click nodes or use commands to navigate</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="output">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+                        </div>
+                        <div class="input-line">
+                            <span class="prompt">akshat@portfolio:~$</span>
+                            <input type="text" id="terminalInput" autofocus>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Neural Network Section -->
+            <div class="network-section">
+                <div class="network-title">NEURAL_NETWORK</div>
+                <div class="neural-network" id="neuralNetwork">
+                    <svg class="network-lines" id="networkLines" width="700" height="700"></svg>
+
+                    <!-- Central Hub -->
+                    <div class="network-node node-center" data-panel="about">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                        <span>ABOUT ME</span>
+                    </div>
+
+                    <!-- Surrounding Nodes -->
+                    <div class="network-node node-projects" data-panel="projects">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                            <line x1="9" y1="3" x2="9" y2="21" />
+                        </svg>
+                        <span>PROJECTS</span>
+                    </div>
+
+                    <div class="network-node node-skills" data-panel="skills">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                            <polyline points="2 17 12 22 22 17" />
+                            <polyline points="2 12 12 17 22 12" />
+                        </svg>
+                        <span>SKILLS</span>
+                    </div>
+
+                    <div class="network-node node-experience" data-panel="experience">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                        </svg>
+                        <span>EXPERIENCE</span>
+                    </div>
+
+
+
+                    <div class="network-node node-achievements" data-panel="achievements">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="8" r="7" />
+                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+                        </svg>
+                        <span>ACHIEVEMENTS</span>
+                    </div>
+
+                    <div class="network-node node-philosophy" data-panel="philosophy">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                        </svg>
+                        <span>PHILOSOPHY</span>
+                    </div>
+
+                    <div class="network-node node-writings" data-panel="writings">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                        </svg>
+                        <span>WRITINGS</span>
+                    </div>
+
+                    <div class="network-node node-resume" data-panel="resume">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                        </svg>
+                        <span>RESUME</span>
+                    </div>
+
+                    <div class="network-node node-contact" data-panel="contact">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                        <span>CONTACT</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Panels (abbreviated for space - include all panels from previous version) -->
+    <div id="aboutPanel" class="content-panel">
+        <div class="panel-actions">
+            <button class="panel-action-btn" onclick="openPanel('contactPanel')" title="Contact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                </svg>
+            </button>
+            <button class="panel-action-btn" onclick="closePanel('aboutPanel')" title="Exit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+            </button>
+        </div>
+        <button class="close-panel" onclick="closePanel('aboutPanel')">×</button>
+        <h2 class="panel-title">ABOUT_ME</h2>
+        <div class="panel-content">
+            <p>Fourth-year Computer Science student at VIT Chennai specializing in full-stack development, machine
+                learning, and AI systems. Building intelligent, scalable solutions that push technological boundaries.
+            </p>
+
+            <h3>CORE COMPETENCIES</h3>
+            <p>Full-stack web development with MERN stack, real-time systems architecture, machine learning model
+                deployment, scalable backend design, AI integration, cloud infrastructure (AWS/Azure), and modern DevOps
+                practices.</p>
+
+            <h3>TECHNICAL PHILOSOPHY</h3>
+            <p>Clean code, efficient algorithms, user-centric design, and continuous learning drive my development
+                approach. Every system should be maintainable, scalable, and solve real problems.</p>
+        </div>
+    </div>
+
+    <div id="projectsPanel" class="content-panel">
+        <div class="panel-actions">
+            <button class="panel-action-btn" onclick="openPanel('contactPanel')" title="Contact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                </svg>
+            </button>
+            <button class="panel-action-btn" onclick="closePanel('projectsPanel')" title="Exit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+            </button>
+        </div>
+        <button class="close-panel" onclick="closePanel('projectsPanel')">×</button>
+        <h2 class="panel-title">PROJECTS</h2>
+        <div class="panel-content">
+            <div class="project-card">
+                <h4>01 → Real-Time Chat Application</h4>
+                <p>WebSocket-based messaging system with file sharing, online presence, and JWT authentication. Handles
+                    concurrent connections efficiently.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">React.js</span>
+                    <span class="tech-tag">Node.js</span>
+                    <span class="tech-tag">Socket.io</span>
+                    <span class="tech-tag">MongoDB</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <h4>02 → AI Code Analyzer</h4>
+                <p>Gemini AI-powered analysis tool for GitHub repositories and code quality assessment with real-time
+                    feedback.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">React.js</span>
+                    <span class="tech-tag">Gemini API</span>
+                    <span class="tech-tag">WebSockets</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <h4>03 → Employee Management System</h4>
+                <p>Comprehensive system for managing employee records, attendance, and payroll with secure
+                    authentication.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">Java</span>
+                    <span class="tech-tag">SQL</span>
+                    <span class="tech-tag">Swing (GUI)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="skillsPanel" class="content-panel">
+        <div class="panel-actions">
+            <button class="panel-action-btn" onclick="openPanel('contactPanel')" title="Contact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                </svg>
+            </button>
+            <button class="panel-action-btn" onclick="closePanel('skillsPanel')" title="Exit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+            </button>
+        </div>
+        <button class="close-panel" onclick="closePanel('skillsPanel')">×</button>
+        <h2 class="panel-title">TECHNICAL_SKILLS</h2>
+        <div class="panel-content">
+            <h3>LANGUAGES & FRAMEWORKS</h3>
+            <p>JavaScript (ES6+), Python, C++, React.js, Node.js, Express.js, TensorFlow, Scikit-learn</p>
+            <h3>DATABASES & TOOLS</h3>
+            <p>MongoDB, SQL, Git, Docker, AWS, Azure, VS Code, Postman</p>
+            <h3>SPECIALIZATIONS</h3>
+            <p>Full-Stack Development, Machine Learning, Data Science, Real-Time Systems, Cloud Architecture</p>
+        </div>
+    </div>
+
+    <div id="contactPanel" class="content-panel">
+        <div class="panel-actions">
+            <button class="panel-action-btn" onclick="closePanel('contactPanel')" title="Exit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+            </button>
+        </div>
+        <button class="close-panel" onclick="closePanel('contactPanel')">×</button>
+        <h2 class="panel-title">CONNECT</h2>
+        <div class="panel-content">
+            <div class="project-card">
+                <h4>📧 Email</h4>
+                <p>akshataot@gmail.com</p>
+            </div>
+            <div class="project-card">
+                <h4>💼 LinkedIn</h4>
+                <p>linkedin.com/in/akshat-thakur-029596218/</p>
+            </div>
+            <div class="project-card">
+                <h4>💻 GitHub</h4>
+                <p>github.com/RaVeNation6214</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add other panels as needed -->
+    <div id="experiencePanel" class="content-panel">
+        <div class="panel-actions">
+            <button class="panel-action-btn" onclick="openPanel('contactPanel')" title="Contact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                </svg>
+            </button>
+            <button class="panel-action-btn" onclick="closePanel('experiencePanel')" title="Exit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+            </button>
+        </div>
+        <button class="close-panel" onclick="closePanel('experiencePanel')">×</button>
+        <h2 class="panel-title">EXPERIENCE</h2>
+        <div class="panel-content">
+            <div class="project-card">
+                <h4>CodSoft | Web Development Intern</h4>
+                <p class="intro-subtitle" style="margin-bottom: 10px; font-size: 14px;">Remote</p>
+                <ul style="color: var(--text-secondary); line-height: 1.6; font-size: 14px; padding-left: 20px;">
+                    <li>Developed responsive web applications using the MERN stack.</li>
+                    <li>Collaborated on frontend design and backend API integration.</li>
+                    <li>Optimized website performance and user accessibility.</li>
+                </ul>
+            </div>
+            <div class="project-card">
+                <h4>Deloitte | Virtual Tech Intern</h4>
+                <p class="intro-subtitle" style="margin-bottom: 10px; font-size: 14px;">Remote</p>
+                <ul style="color: var(--text-secondary); line-height: 1.6; font-size: 14px; padding-left: 20px;">
+                    <li>Gained experience in enterprise technology consulting and software lifecycles.</li>
+                    <li>Analyzed business requirements and proposed technical solutions.</li>
+                    <li>Participated in coding simulation tasks and system design reviews.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="achievementsPanel" class="content-panel">
+        <div class="panel-actions">
+            <button class="panel-action-btn" onclick="openPanel('contactPanel')" title="Contact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                </svg>
+            </button>
+            <button class="panel-action-btn" onclick="closePanel('achievementsPanel')" title="Exit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+            </button>
+        </div>
+        <button class="close-panel" onclick="closePanel('achievementsPanel')">×</button>
+        <h2 class="panel-title">ACHIEVEMENTS</h2>
+        <div class="panel-content">
+            <div class="project-card">
+                <h4>Certifications</h4>
+                <ul style="color: var(--text-secondary); line-height: 1.8; padding-left: 20px;">
+                    <li>IBM Data Science Professional Certificate</li>
+                    <li>AWS Cloud Practitioner (In Progress)</li>
+                    <li>NPTEL: Introduction to Internet of Things</li>
+                    <li>NPTEL: Problem Solving with C</li>
+                    <li>Ethical Hacking Essentials (EC-Council)</li>
+                </ul>
+            </div>
+            <div class="project-card">
+                <h4>Competitions</h4>
+                <p>Participant in various hackathons including Smart India Hackathon (SIH) and university coding
+                    contests.</p>
+            </div>
+        </div>
+    </div>
+    <div id="philosophyPanel" class="content-panel">
+        <div class="panel-actions">
+            <button class="panel-action-btn" onclick="openPanel('contactPanel')" title="Contact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                </svg>
+            </button>
+            <button class="panel-action-btn" onclick="closePanel('philosophyPanel')" title="Exit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+            </button>
+        </div>
+        <button class="close-panel" onclick="closePanel('philosophyPanel')">×</button>
+        <h2 class="panel-title">PHILOSOPHY</h2>
+        <div class="panel-content">
+            <p>Code with purpose. Learn continuously. Design for users. Collaborate effectively. Innovate fearlessly.
+            </p>
+        </div>
+    </div>
+    <div id="writingsPanel" class="content-panel">
+        <div class="panel-actions">
+            <button class="panel-action-btn" onclick="openPanel('contactPanel')" title="Contact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                </svg>
+            </button>
+            <button class="panel-action-btn" onclick="closePanel('writingsPanel')" title="Exit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+            </button>
+        </div>
+        <button class="close-panel" onclick="closePanel('writingsPanel')">×</button>
+        <h2 class="panel-title">WRITINGS</h2>
+        <div class="panel-content">
+            <p>Tech blog coming soon: Full-stack tips, ML insights, clean code practices, career advice.</p>
+        </div>
+    </div>
+    <div id="resumePanel" class="content-panel">
+        <div class="panel-actions">
+            <button class="panel-action-btn" onclick="openPanel('contactPanel')" title="Contact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                </svg>
+            </button>
+            <button class="panel-action-btn" onclick="closePanel('resumePanel')" title="Exit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+            </button>
+        </div>
+        <button class="close-panel" onclick="closePanel('resumePanel')">×</button>
+        <h2 class="panel-title">RESUME</h2>
+        <div class="panel-content">
+            <p style="margin-bottom: 30px;">
+                Specializing in Full-Stack Development and AI. Proven track record in building scalable web apps and
+                machine learning models.
+            </p>
+            <a href="https://drive.google.com/file/d/1pzColMuV4XhgUppQzgxSDjEApxEbR30h/view?usp=sharing" target="_blank"
+                class="learn-more-btn" style="text-decoration: none; display: inline-flex;">
+                View / Download Resume
+                <span>→</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Terminal Commands System
+        const commands = {
+            help: () => {
+                return `<span class="output">Available commands:</span>
+<span class="command">  about</span>      - View about me
+<span class="command">  projects</span>   - List all projects
+<span class="command">  skills</span>     - Show technical skills
+<span class="command">  experience</span> - View work experience
+<span class="command">  contact</span>    - Get contact information
+<span class="command">  resume</span>     - Open resume
+<span class="command">  clear</span>      - Clear terminal
+<span class="command">  ls</span>         - List portfolio sections
+<span class="command">  whoami</span>     - Display info
+<span class="command">  date</span>       - Show current date
+<span class="command">  echo [text]</span> - Echo text`;
+            },
+            about: () => {
+                openPanel('aboutPanel');
+                return '<span class="success">✓ Opening about section...</span>';
+            },
+            projects: () => {
+                openPanel('projectsPanel');
+                return '<span class="success">✓ Loading projects...</span>';
+            },
+            skills: () => {
+                openPanel('skillsPanel');
+                return '<span class="success">✓ Displaying technical skills...</span>';
+            },
+            experience: () => {
+                openPanel('experiencePanel');
+                return '<span class="success">✓ Loading experience...</span>';
+            },
+            contact: () => {
+                openPanel('contactPanel');
+                return '<span class="success">✓ Opening contact panel...</span>';
+            },
+            resume: () => {
+                openPanel('resumePanel');
+                return '<span class="success">✓ Opening resume...</span>';
+            },
+            clear: () => {
+                return 'CLEAR_TERMINAL';
+            },
+            ls: () => {
+                return `<span class="output">Portfolio sections:</span>
+<span class="highlight">about/</span>        <span class="highlight">projects/</span>     <span class="highlight">skills/</span>
+<span class="highlight">experience/</span>   <span class="highlight">contact/</span>      <span class="highlight">resume/</span>
+<span class="highlight">achievements/</span> <span class="highlight">philosophy/</span>`;
+            },
+            whoami: () => {
+                return `<span class="highlight">Akshat Thakur</span>
+<span class="output">Role: Full-Stack Developer | Data Scientist | AI Engineer</span>
+<span class="output">Location: Chennai, Tamil Nadu</span>
+<span class="output">University: VIT Chennai</span>
+<span class="output">Status: <span class="success">Available for opportunities</span></span>`;
+            },
+            date: () => {
+                return `<span class="output">${new Date().toString()}</span>`;
+            },
+            echo: (args) => {
+                return `<span class="output">${args.join(' ')}</span>`;
+            }
+        };
+
+        const terminalInput = document.getElementById('terminalInput');
+        const terminalOutput = document.getElementById('terminalOutput');
+        let commandHistory = [];
+        let historyIndex = -1;
+
+        terminalInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const command = terminalInput.value.trim();
+                if (command) {
+                    executeCommand(command);
+                    commandHistory.unshift(command);
+                    historyIndex = -1;
+                }
+                terminalInput.value = '';
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (historyIndex < commandHistory.length - 1) {
+                    historyIndex++;
+                    terminalInput.value = commandHistory[historyIndex];
+                }
+            } else if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (historyIndex > 0) {
+                    historyIndex--;
+                    terminalInput.value = commandHistory[historyIndex];
+                } else {
+                    historyIndex = -1;
+                    terminalInput.value = '';
+                }
+            }
+        });
+
+        function executeCommand(input) {
+            const [cmd, ...args] = input.split(' ');
+            const commandLower = cmd.toLowerCase();
+
+            // Add command to terminal
+            const commandLine = document.createElement('div');
+            commandLine.className = 'terminal-line';
+            commandLine.innerHTML = `<span class="prompt">akshat@portfolio:~$</span> <span class="command">${input}</span>`;
+
+            const inputLine = document.querySelector('.input-line');
+            terminalOutput.insertBefore(commandLine, inputLine);
+
+            // Execute command
+            let output;
+            if (commands[commandLower]) {
+                output = commands[commandLower](args);
+            } else {
+                output = `<span class="error">Error: Command '${cmd}' not found. Type 'help' for available commands.</span>`;
+            }
+
+            if (output === 'CLEAR_TERMINAL') {
+                // Clear all except input line
+                const lines = terminalOutput.querySelectorAll('.terminal-line');
+                lines.forEach(line => line.remove());
+            } else {
+                const outputLine = document.createElement('div');
+                outputLine.className = 'terminal-line';
+                outputLine.innerHTML = output;
+                terminalOutput.insertBefore(outputLine, inputLine);
+            }
+
+            // Scroll to bottom
+            terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        }
+
+        // Draggable Nodes System
+        let isDragging = false;
+        let currentNode = null;
+        let selectedNode = null;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        const nodes = document.querySelectorAll('.network-node');
+        const networkContainer = document.getElementById('neuralNetwork');
+
+        nodes.forEach(node => {
+            node.addEventListener('mousedown', startDrag);
+            node.addEventListener('click', handleNodeClick);
+        });
+
+        function startDrag(e) {
+            if (e.target.classList.contains('network-node')) {
+                isDragging = true;
+                currentNode = e.target;
+                currentNode.classList.add('dragging');
+
+                const rect = currentNode.getBoundingClientRect();
+                const containerRect = networkContainer.getBoundingClientRect();
+                offsetX = e.clientX - rect.left;
+                offsetY = e.clientY - rect.top;
+
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            if (isDragging && currentNode) {
+                const containerRect = networkContainer.getBoundingClientRect();
+                let newX = e.clientX - containerRect.left - offsetX;
+                let newY = e.clientY - containerRect.top - offsetY;
+
+                // Boundary constraints
+                const nodeSize = currentNode.offsetWidth;
+                newX = Math.max(0, Math.min(newX, containerRect.width - nodeSize));
+                newY = Math.max(0, Math.min(newY, containerRect.height - nodeSize));
+
+                currentNode.style.left = newX + 'px';
+                currentNode.style.top = newY + 'px';
+                currentNode.style.transform = 'none';
+
+                updateNetworkLines();
+            }
+        });
+
+        document.addEventListener('mouseup', () => {
+            if (isDragging && currentNode) {
+                currentNode.classList.remove('dragging');
+                isDragging = false;
+                currentNode = null;
+            }
+        });
+
+        function handleNodeClick(e) {
+            if (!isDragging) {
+                // Remove selection from all nodes
+                nodes.forEach(node => node.classList.remove('selected'));
+
+                // Select current node
+                e.currentTarget.classList.add('selected');
+                selectedNode = e.currentTarget;
+
+                // Open panel
+                const panelName = e.currentTarget.getAttribute('data-panel');
+                openPanel(panelName + 'Panel');
+
+                // Update lines to reflect selection
+                updateNetworkLines();
+            }
+        }
+
+        // Network Lines Drawing with selection highlighting
+        function updateNetworkLines() {
+            const svg = document.getElementById('networkLines');
+            svg.innerHTML = '';
+
+            const centerNode = document.querySelector('.node-center');
+            if (!centerNode) return;
+
+            const centerRect = centerNode.getBoundingClientRect();
+            const networkRect = networkContainer.getBoundingClientRect();
+            const centerX = centerRect.left + centerRect.width / 2 - networkRect.left;
+            const centerY = centerRect.top + centerRect.height / 2 - networkRect.top;
+
+            nodes.forEach(node => {
+                if (node === centerNode) return;
+
+                const rect = node.getBoundingClientRect();
+                const x = rect.left + rect.width / 2 - networkRect.left;
+                const y = rect.top + rect.height / 2 - networkRect.top;
+
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', centerX);
+                line.setAttribute('y1', centerY);
+                line.setAttribute('x2', x);
+                line.setAttribute('y2', y);
+
+                // Change line color if node is selected
+                if (node.classList.contains('selected') || centerNode.classList.contains('selected')) {
+                    line.setAttribute('stroke', 'rgba(255, 204, 0, 0.6)');
+                    line.setAttribute('stroke-width', '3');
+                } else {
+                    line.setAttribute('stroke', 'rgba(0, 217, 255, 0.3)');
+                    line.setAttribute('stroke-width', '2');
+                }
+
+                svg.appendChild(line);
+            });
+        }
+
+        // Particle System
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        const particleCount = 80;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+
+            draw() {
+                ctx.fillStyle = 'rgba(0, 217, 255, 0.5)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function connectParticles() {
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a + 1; b < particles.length; b++) {
+                    const dx = particles[a].x - particles[b].x;
+                    const dy = particles[a].y - particles[b].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 120) {
+                        ctx.strokeStyle = `rgba(0, 217, 255, ${1 - distance / 120})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let particle of particles) {
+                particle.update();
+                particle.draw();
+            }
+
+            connectParticles();
+            requestAnimationFrame(animate);
+        }
+
+        // Panel Management
+        function openPanel(panelId) {
+            closeAllPanels();
+            document.getElementById(panelId).classList.add('active');
+        }
+
+        function closePanel(panelId) {
+            document.getElementById(panelId).classList.remove('active');
+            // Remove selection from all nodes when closing panel
+            nodes.forEach(node => node.classList.remove('selected'));
+            updateNetworkLines();
+        }
+
+        function closeAllPanels() {
+            document.querySelectorAll('.content-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            // Remove selection from all nodes
+            nodes.forEach(node => node.classList.remove('selected'));
+            updateNetworkLines();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeAllPanels();
+            }
+        });
+
+        // Add Exit Button to all panels
+        document.querySelectorAll('.panel-content').forEach(panel => {
+            const exitBtn = document.createElement('div');
+            exitBtn.className = 'exit-btn';
+            exitBtn.innerHTML = 'CLOSE [ESC]';
+            exitBtn.onclick = function () {
+                const panelId = this.closest('.content-panel').id;
+                closePanel(panelId);
+            };
+            panel.appendChild(exitBtn);
+        });
+
+        // Explore Button
+        document.getElementById('exploreBtn').addEventListener('click', function () {
+            document.getElementById('introPage').style.display = 'none';
+            document.getElementById('terminalPage').classList.remove('hidden');
+
+            setTimeout(() => {
+                init();
+                animate();
+                updateNetworkLines();
+                terminalInput.focus();
+            }, 100);
+        });
+
+        // Window Resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            updateNetworkLines();
+        });
+    </script>
+</body>
+
+</html>
